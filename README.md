@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# RetailFlow Engine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**RetailFlow** is an interactive, educational, and operational web application built with React and Vite. It bridges the gap between abstract Computer Science algorithms and real-world e-commerce/retail use cases. 
 
-Currently, two official plugins are available:
+Instead of a terminal, users can physically see how these algorithms process retail data through a beautiful React interface!
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technology Stack
+- **Frontend Framework:** React 19
+- **Build Tool:** Vite 8
+- **Language:** JavaScript (JSX)
+- **Routing:** React Router DOM v7
+- **Styling:** Custom CSS with CSS variables for theming
+- **Icons & UI:** Lucide React
+- **Visualizations:** Recharts for analytics, React Force Graph 2D
 
-## React Compiler
+## Core Modules & CS Concepts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Checkout Queue:** Teaches **Queues (FIFO)** by showing how customer checkouts must be processed in the exact order they arrive to maintain fairness.
+2. **Money Change Undo:** Teaches **Stacks (LIFO)** by treating financial adjustments as a stack of plates—to undo an error, you pop the most recent adjustment off the top.
+3. **Payment ID Checker:** Teaches **Hash Maps** by demonstrating how a system can instantly verify a specific payment out of millions.
+4. **Supplier Map Hub:** Teaches **Graphs** by plotting suppliers as nodes and the logistics routes between them as connecting lines.
+5. **Cheapest Shipping Route:** Teaches **Dijkstra’s Algorithm** by animating the mathematical process of finding the absolute cheapest, shortest path across the supplier graph.
+6. **Warehouse Balancer:** Teaches **Bin Packing (Greedy Algorithms)** by calculating the most efficient way to stack differently sized packages into delivery trucks.
+7. **Invoice Value Sorter:** Teaches **Sorting Algorithms** by animating how algorithms systematically organize invoices by value.
 
-## Expanding the ESLint configuration
+## Running Locally
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+To run the Retail Flow Engine locally:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository
+2. Install dependencies:
+```bash
+npm install
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. Start the dev server:
+```bash
+npm run dev
 ```
